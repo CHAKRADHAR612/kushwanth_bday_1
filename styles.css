@@ -1,0 +1,177 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    color : #37353E;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    font-style: italic;
+}
+
+.title {
+    padding-top: 20px;
+    font-size: 24px;
+    text-decoration: underline;
+}
+
+.birthday-card {
+    background-image: url('assets/kushwanth_bg_image.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+}
+
+.months-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+img {
+    object-fit: cover;
+    width: 100%;
+    max-width: 150px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.month-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 200px;
+    margin: 0 auto;
+}
+
+.label {
+    padding-top: 8px;
+    font-size: 14px;
+    text-align: center;
+    word-break: break-word;
+    font-weight: bold;
+}
+
+.month-card:nth-child(11) {
+    grid-column-start: auto;
+}
+
+.month-card:nth-child(12) {
+    grid-column-start: auto;
+}
+
+/* Tablet (768px and above) */
+@media (min-width: 768px) {
+    .months-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 30px;
+        padding: 30px;
+    }
+    
+    img {
+        max-width: 180px;
+    }
+    
+    .label {
+        font-size: 16px;
+    }
+}
+
+/* Desktop (1024px and above) */
+@media (min-width: 1024px) {
+    .birthday-card {
+        padding: 30px;
+    }
+    
+    .months-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 30px;
+        padding: 40px;
+    }
+    
+    img {
+        max-width: 150px;
+    }
+}
+
+/* Small devices (below 480px) */
+@media (max-width: 479px) {
+    .months-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        padding: 15px;
+    }
+    
+    img {
+        max-width: 120px;
+    }
+    
+    .label {
+        font-size: 12px;
+    }
+}
+
+@page {
+    size: A4 portrait;
+    margin: 10mm;
+}
+
+@media print {
+    html,
+    body {
+        background: #ffffff;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    body {
+        text-shadow: none;
+    }
+
+    .birthday-card {
+        min-height: auto;
+        padding: 12mm;
+        background-size: cover;
+        background-position: center top;
+    }
+
+    .months-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        padding: 20px 0;
+        max-width: none;
+    }
+
+    .month-card {
+        max-width: none;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    img {
+        max-width: 110px;
+        box-shadow: none;
+    }
+
+    .title {
+        font-size: 22px;
+        margin-bottom: 10px;
+    }
+
+    .footer {
+        margin: 8px 0;
+        font-size: 14px;
+    }
+}
